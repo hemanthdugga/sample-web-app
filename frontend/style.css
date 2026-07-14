@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(6px);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #22c55e;
+  color: #064e3b;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+  background: #16a34a;
+  transform: scale(1.03);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 20px;
+
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: rgba(0,0,0,0.2);
+}
+
+tr:nth-child(even) {
+  background: rgba(255,255,255,0.08);
+}
+
+.clear-btn {
+  margin-top: 20px;
+  width: 100%;
+  background: #ff4d4d;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #e60000;
+}
+body::before {
+  content: "😂 🤪 🎉 😜 🤣 😎";
+  position: fixed;
+  top: 10%;
+  left: 5%;
+  font-size: 120px;
+  opacity: 0.08;
+  z-index: -1;
+  line-height: 1.5;
+  transform: rotate(-10deg);
+}
+
+body::after {
+  content: "🎉 🤯 😆 🥳 🤪 😂";
+  position: fixed;
+  bottom: 10%;
+  right: 5%;
+  font-size: 140px;
+  opacity: 0.07;
+  z-index: -1;
+  line-height: 1.5;
+  transform: rotate(12deg);
+}
+

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🌈 SQLite Colorful App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌟 User management 🌟</h1>
+    <p class="subtitle">Save users permanently using SQLite 🗄️</p>
+
+    <form id="userForm" class="card">
+
+      <h2>➕ Add User</h2>
+      <input id="name" placeholder="👤 Name" required />
+      <input id="email" placeholder="📧 Email" required />
+      <input id="company" placeholder="🏢 Company" required />
+      <button type="submit">💾 Save User</button>
+    </form>
+
+    <div class="card">
+      <h2>📋 Saved Users</h2>
+      
+
+      <table id="userTable">
+  <thead>
+    <tr>
+      <th>👤 Name</th>
+      <th>📧 Email</th>
+      <th>🏢 Company</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<button class="clear-btn" onclick="clearUsers()">
+  ✂ Clear All Users
+</button>
+
+
+    </div>
+  </div>
+
+  <footer>
+    🚀 Powered by Node.js + SQLite | Built with ❤️
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

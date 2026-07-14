@@ -1,0 +1,94 @@
+Steps for application setup and access :
+
+1️) SSH into EC2
+ssh -i your-key.pem ec2-user@<PUBLIC_IP>
+
+2️) Switch to root (recommended)
+ssh -i app.pem ec2-user@54.226.70.88
+
+3️) Update OS
+dnf update -y
+
+4️) Install required packages
+dnf install -y git curl unzip
+
+5️) Install Node.js (LTS)
+dnf install -y nodejs
+      Verify:
+           node -v
+           npm -v
+
+6️) Install SQLite
+dnf install -y sqlite sqlite-devel
+      Verify:
+           sqlite3 --version
+
+7️) Create project directory
+mkdir -p /opt/project
+cd /opt/project
+
+8️) Upload / clone project
+git clone <your-repo-url> sample-web-app
+
+9️) Verify structure
+cd sample-web-app
+ll
+     You should see:
+             backend/
+             frontend/
+             database/
+             ReadME.md
+
+10) Go to backend
+cd backend
+
+11) Install backend dependencies
+npm install
+
+12) Create SQLite DB (one time)
+cd ../database
+sqlite3 app.db
+      Inside sqlite shell:
+               CREATE TABLE IF NOT EXISTS users (
+                      id INTEGER PRIMARY KEY AUTOINCREMENT,
+                      name TEXT NOT NULL,
+                      email TEXT NOT NULL,
+                      company TEXT NOT NULL
+                    );
+               .exit
+
+13) Verify DB
+sqlite3 app.db "SELECT * FROM users;"
+
+14) Start backend server
+cd ../backend
+node server.js
+      Expected:
+           Backend running on port 3000
+           SQLite connected
+
+15) Open new SSH tab (don’t stop backend)
+ssh -i your-key.pem ec2-user@<PUBLIC_IP>
+sudo su -
+
+16) Go to frontend
+cd /opt/project/sample-web-app/frontend
+
+17) Start frontend server (port 80)
+python3 -m http.server 80
+      Expected:
+      Serving HTTP on 0.0.0.0 port 80
+
+18) Test backend locally
+curl http://localhost:3000/users
+     Should return:
+     []
+
+19) Add test user
+curl -X POST http://localhost:3000/users \
+-H "Content-Type: application/json" \
+-d '{"name":"Test","email":"test@test.com","company":"AWS"}'
+
+20) Open browser
+Go to:
+http://<PUBLIC_IP>
